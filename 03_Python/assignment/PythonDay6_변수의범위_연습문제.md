@@ -47,6 +47,9 @@ def measure():
 measure()
 print(temp)
 ```
+NameError: name 'temp' is not defined 발생
+temp 변수가 measure()에서만 정의된 지역변수이기 때문에 
+print(temp)는 measure()안으로 들어가지 못함
 
 ---
 
@@ -71,17 +74,23 @@ outer()
 
 | 이름 | 범위 (L / E / G / B) |
 |---|---|
-| `temps` | |
-| `name` | |
-| `limit` | |
-| `max` | |
+| `temps` | L | 지역변수
+| `name` | E | inner()를 감싸는 outer() 안에서 만들었다.
+| `limit` | G | 전역변수
+| `max` | B | 내장함수
 
 ---
 
 ## 문제 4. 세 겹의 이름 ⭐
 
-(1) 출력되는 세 줄을 순서대로 적어 보자.
+(1) 출력되는 세 줄을 순서대로 적어 보자. 
+검사실
+진료실
+로비
+
 (2) 맨 아래에 `inner()`를 한 줄 추가하면 어떻게 될까?
+NameError: name 'inner' is not defined 발생
+밖에서 안으로 들어갈 수 없음.
 
 ```python
 room = "로비"
@@ -105,6 +114,8 @@ print(room)
 ## 문제 5. 매개변수는 어느 범위일까? ⭐⭐
 
 출력되는 두 줄을 순서대로 적어 보자.
+200 (double_dose()는 전역변수 dose=100을 가져올 수 있음)
+100 (전역변수의 100)
 
 ```python
 dose = 100
